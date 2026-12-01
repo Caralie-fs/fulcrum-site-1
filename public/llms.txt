@@ -8,7 +8,7 @@ We support organizations and events shaping AI-driven science, and incubate soft
 
 ## Main Site
 
-- Website: https://fulcrum.science/
+- Website: https://fulcrumscience.org/
 
 ## What Fulcrum Is Building
 
@@ -16,7 +16,7 @@ We support organizations and events shaping AI-driven science, and incubate soft
 
 Fulcrum backs communities and programs pushing AI-driven science forward.
 
-- URL: https://fulcrum.science/partnerships/
+- URL: https://fulcrumscience.org/partnerships/
 - Current sponsorships highlighted on the site:
   - Asimov Press
   - Ikigai Grants
@@ -46,5 +46,5 @@ Litmus is a related effort focused on a future where wet lab science is coordina
 
 ## Contact
 
-- Email: hello@fulcrum.science
+- Email: hello@fulcrumscience.org
 - LinkedIn: https://www.linkedin.com/company/fulcrumscience

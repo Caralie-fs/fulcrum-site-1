@@ -56,4 +56,4 @@ Build the project and deploy the `dist/` folder to your hosting provider:
 npm run build
 ```
 
-The site is designed to be hosted at `fulcrum.science`.
+The site is designed to be hosted at `fulcrumscience.org`.
