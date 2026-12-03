@@ -415,6 +415,19 @@ h2 {
   margin-top: 4rem;
 }
 
+/* Homepage: four cards — one row on wide screens, 2x2 on mid-size */
+@media (min-width: 901px) {
+  #work .model-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1300px) {
+  #work .model-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 /* Grants landing: two cards, side by side on desktop */
 @media (min-width: 901px) {
   #grants .model-grid {
