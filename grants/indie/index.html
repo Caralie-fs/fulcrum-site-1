@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indie Grants &mdash; Fulcrum</title>
+    <meta name="description" content="Two Indie Science grants for researchers: a $5,000 Survey Grant to test your idea and a Supplies Grant of up to $15,000 to build it. Apply by January 3, 2027.">
+
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fulcrumscience.org/grants/indie/">
+    <meta property="og:title" content="Indie Grants &mdash; Fulcrum">
+    <meta property="og:description" content="Two Indie Science grants for researchers: one to test your idea, one to build it. Apply by January 3, 2027.">
+    <meta property="og:image" content="https://fulcrumscience.org/images/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles.css?v=2">
+    <style>
+        /* Indie Grants (Spring 2027). Page-specific layout on top of the shared styles. */
+        html { scroll-padding-top: 84px; }
+        .ig { --card: #141416; --ink: #1a1814; --ink-soft: #3a3320; --gold-rule: #8c7a48; }
+        .ig a { color: var(--accent); }
+        .ig a:hover { color: #e0c67f; }
+        .ig a:focus-visible, .ig summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .ig .mono { font-family: 'JetBrains Mono', monospace; }
+
+        #nav .nav-links { align-items: center; gap: 1.75rem; }
+        #nav .nav-links a { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .ig-btn, #nav .nav-links a.ig-btn {
+            display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px;
+            border-radius: 999px; background: var(--accent); color: var(--bg-primary);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 500;
+            letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+        }
+        .ig .ig-btn:hover, #nav .nav-links a.ig-btn:hover { background: #e0c67f; color: var(--bg-primary); }
+        .ig .ig-btn.dark { background: var(--bg-primary); color: var(--accent); }
+        .ig .ig-btn.dark:hover { background: #1c1b17; color: #e0c67f; }
+        #nav .nav-links a.ig-btn { min-height: 40px; padding: 0 18px; }
+        .ig .ig-btn.soon, .ig .ig-btn.soon:hover { background: transparent; color: var(--accent); border: 1px solid var(--accent); cursor: default; }
+        .ig .ig-grant.gold .ig-btn.soon, .ig .ig-grant.gold .ig-btn.soon:hover { color: var(--ink); border-color: var(--ink); }
+
+        .ig section { padding: 4.5rem 2rem; }
+        .ig .ig-hero { padding: 9rem 2rem 2.5rem; }
+        .ig-hero h1 { font-weight: 400; font-size: clamp(48px, 7.4vw, 100px); line-height: 0.98; letter-spacing: -0.03em; max-width: 1000px; }
+        .ig-hero h1 span { color: var(--accent); }
+        .ig-hero p { margin-top: 28px; font-size: 21px; line-height: 1.5; font-style: italic; color: var(--text-secondary); }
+
+        .ig-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+        .ig-rule { display: flex; align-items: center; gap: 14px; }
+        .ig-rule span { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+        .ig-rule::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--border); }
+        .ig-head h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; }
+        .ig-head p { font-size: 19px; line-height: 1.5; color: var(--text-secondary); }
+
+        .ig #grants { padding-top: 0.5rem; }
+        .ig #grants .ig-head { margin-bottom: 28px; }
+        .ig-row { display: flex; flex-wrap: wrap; gap: 24px; }
+        .ig-grant { flex: 1 1 380px; min-width: 0; border: 1px solid var(--accent); border-radius: 10px; background: var(--card); padding: 36px 34px 28px; display: flex; flex-direction: column; gap: 18px; }
+        .ig-grant-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+        .ig-grant-top .mono { font-size: 20px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+        .ig-grant-top em { font-size: 18px; color: var(--accent); }
+        .ig-amount { font-size: clamp(36px, 4vw, 46px); line-height: 1; }
+        .ig-grant .ig-btn { align-self: flex-start; margin-top: auto; }
+        .ig-grant.gold { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+        .ig-grant.gold .ig-grant-top .mono, .ig-grant.gold .ig-grant-top em, .ig-grant.gold dt { color: var(--ink-soft); }
+        .ig-grant.gold dd { color: #2a251a; }
+        .ig-grant.gold .ig-dl > div { border-top-color: var(--gold-rule); }
+
+        .ig-dl { margin: 6px 0 0; }
+        .ig-dl > div { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--border); }
+        .ig-dl dt { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; line-height: 1.7; text-transform: uppercase; color: var(--accent); }
+        .ig-dl dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--text-secondary); }
+
+        .ig-card { flex: 1 1 300px; min-width: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+        .ig-card .mono { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+        .ig-card h3 { font-weight: 400; font-size: 26px; line-height: 1.2; }
+        .ig-card p { font-size: 17px; line-height: 1.5; color: var(--text-secondary); }
+        .ig-card.wide { flex-basis: 420px; padding-bottom: 14px; gap: 0; }
+        .ig-card.wide h3 { margin-bottom: 14px; }
+        .ig-card.wide .ig-dl { margin: 0; }
+        .ig-card.wide .ig-dl > div { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); }
+
+        .ig-pills { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+        .ig-pills li { padding: 6px 14px; border: 1px solid var(--accent); border-radius: 999px; font-size: 15px; line-height: 1.4; color: var(--text-primary); white-space: nowrap; }
+
+        .ig-notfit { margin-top: 20px; border: 1px dashed #4a4a4e; border-radius: 10px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-start; }
+        .ig-notfit > .mono { flex: 0 0 auto; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding-top: 4px; }
+        .ig-notfit ul { flex: 1 1 520px; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 32px; }
+        .ig-notfit li { font-size: 17px; line-height: 1.5; color: var(--text-secondary); }
+        .ig-notfit li::before { content: '\00d7'; color: var(--accent); margin-right: 10px; }
+        .ig-notfit p { flex: 1 1 100%; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+
+        .ig-faq details { border-top: 1px solid var(--border); padding: 22px 0; }
+        .ig-faq summary { cursor: pointer; font-size: 20px; line-height: 1.35; }
+        .ig-faq summary::marker { color: var(--accent); }
+        .ig-faq details p { margin-top: 14px; font-size: 17px; line-height: 1.6; color: var(--text-secondary); max-width: 980px; }
+
+        .ig-hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 40px; }
+        .ig-deadline { display: flex; align-items: baseline; gap: 14px; margin-top: 28px; white-space: nowrap; }
+        .ig-deadline .mono { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+        .ig-deadline strong { font-weight: 400; font-size: 30px; line-height: 1; }
+
+        @media (max-width: 900px) {
+            #nav .nav-links li:not(.keep) { display: none; }
+        }
+        @media (max-width: 600px) {
+            .ig section { padding: 3rem 1.25rem; }
+            .ig .ig-hero { padding: 7rem 1.25rem 2rem; }
+            .ig #grants { padding-top: 0.5rem; }
+            .ig-grant { padding: 28px 22px 24px; flex-basis: 100%; }
+            .ig-grant-top .mono { font-size: 17px; }
+            .ig-card, .ig-card.wide { flex-basis: 100%; padding-left: 22px; padding-right: 22px; }
+            .ig-dl > div, .ig-card.wide .ig-dl > div { grid-template-columns: 1fr; gap: 4px; }
+            .ig-notfit { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="nav">
+        <a href="/" class="logo" style="text-decoration: none; color: inherit;">Fulcrum</a>
+        <ul class="nav-links">
+            <li><a href="#grants">Grants</a></li>
+            <li><a href="#programming">Programming</a></li>
+            <li><a href="#eligibility">Eligibility</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li class="keep"><a href="#grants" class="ig-btn">Apply now <span aria-hidden="true">→</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="ig">
+        <section class="ig-hero">
+            <h1>Build <span>independent science</span> worth owning.</h1>
+            <div class="ig-hero-row">
+                <p>Seeking researchers for two <a href="https://indiescience.org/">Indie Science</a> grants: one to test your idea, one to build it.</p>
+                <div class="ig-deadline"><span class="mono">Apply by</span><strong>January 3, 2027</strong></div>
+            </div>
+        </section>
+
+        <section id="grants">
+            <div class="ig-head">
+                <div class="ig-rule"><span>Choose your grant</span></div>
+                <p>Funding goes directly to you, and you keep your equity and IP.</p>
+            </div>
+            <div class="ig-row">
+                <article class="ig-grant">
+                    <div class="ig-grant-top"><span class="mono">01 · Survey Grant</span><em>validate</em></div>
+                    <span class="ig-amount">$5,000</span>
+                    <dl class="ig-dl">
+                        <div><dt>Best for</dt><dd>An idea or prototype to validate</dd></div>
+                        <div><dt>Use it for</dt><dd>Finding the right decision makers, with funding and guidance to reach them</dd></div>
+                        <div><dt>How it's paid</dt><dd>Two $2,500 payments, directly to you</dd></div>
+                        <div><dt>You'll leave with</dt><dd>A clear picture of who decides, who pays and what they need</dd></div>
+                    </dl>
+                    <a class="ig-btn" data-apply href="https://airtable.com/appMH9iRdc3KPzagT/pagXOrBszZOGu9tqW/form" target="_blank" rel="noopener">Apply for Survey <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="ig-grant gold">
+                    <div class="ig-grant-top"><span class="mono">02 · Supplies Grant</span><em>build</em></div>
+                    <span class="ig-amount">Up to $15,000</span>
+                    <dl class="ig-dl">
+                        <div><dt>Best for</dt><dd>Decision makers already interested</dd></div>
+                        <div><dt>Use it for</dt><dd>Prototyping, legal, incorporation and other steps toward launch</dd></div>
+                        <div><dt>How it's paid</dt><dd>Up to three $5K milestone payments</dd></div>
+                        <div><dt>You'll leave with</dt><dd>Real momentum toward launch, with milestones to show for it</dd></div>
+                    </dl>
+                    <a class="ig-btn dark" data-apply href="https://airtable.com/apprWNbAGCWhtY0O6/pagXOrBszZOGu9tqW/form" target="_blank" rel="noopener">Apply for Supplies <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section id="programming">
+            <div class="ig-head">
+                <div class="ig-rule"><span>Programming</span></div>
+                <h2>More than a check.</h2>
+                <p>Every grantee gets support all semester.</p>
+            </div>
+            <div class="ig-row">
+                <article class="ig-card">
+                    <span class="mono">01 · Weekly, online</span>
+                    <h3>Cohort hour</h3>
+                    <p>Group discussions all semester, with guest speakers: entrepreneurs, industry, funders, and more.</p>
+                </article>
+                <article class="ig-card">
+                    <span class="mono">02 · Asynchronous</span>
+                    <h3>Readings and resources</h3>
+                    <p>Self-paced materials and resources focused on venture fundamentals.</p>
+                </article>
+                <article class="ig-card">
+                    <span class="mono">03 · On demand</span>
+                    <h3>Office hours</h3>
+                    <p>Time with Fulcrum staff, plus mentorship and pro-bono connections as relevant.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="eligibility">
+            <div class="ig-head">
+                <div class="ig-rule"><span>Eligibility</span></div>
+                <h2>Builders wanted.</h2>
+            </div>
+            <div class="ig-row">
+                <div class="ig-card wide">
+                    <h3>Who can apply</h3>
+                    <dl class="ig-dl">
+                        <div><dt>Year</dt><dd>Undergrad juniors and seniors, grad students and postdocs</dd></div>
+                        <div><dt>Field</dt><dd>Any scientific field</dd></div>
+                        <div><dt>Your role</dt><dd>You lead the work, even if you're not the sole inventor</dd></div>
+                        <div><dt>Stage</dt><dd>No company, patent or finished product needed</dd></div>
+                        <div><dt>IP</dt><dd>You control your intellectual property</dd></div>
+                    </dl>
+                </div>
+                <div class="ig-card wide">
+                    <h3>What we fund</h3>
+                    <dl class="ig-dl">
+                        <div><dt>Timing</dt><dd>Less than 5 years from market</dd></div>
+                        <div><dt>Format</dt><dd>Products, services, software or data tools</dd></div>
+                        <div><dt>Focus areas</dt><dd>
+                            <ul class="ig-pills">
+                                <li>Lab tools</li>
+                                <li>Research services</li>
+                                <li>Scientific software</li>
+                                <li>Devices and diagnostics</li>
+                                <li>Agriculture</li>
+                                <li>Consumer goods</li>
+                                <li>Materials</li>
+                                <li>Food science</li>
+                                <li>Climate and environment</li>
+                            </ul>
+                        </dd></div>
+                    </dl>
+                </div>
+            </div>
+            <div class="ig-notfit">
+                <span class="mono">Not a fit this cycle</span>
+                <ul>
+                    <li>Drug development</li>
+                    <li>Projects with university-owned IP</li>
+                    <li>Research aimed mainly at publishing a paper</li>
+                </ul>
+                <p>Working with faculty? That's fine, as long as there's a clear agreement that students own the IP.</p>
+            </div>
+        </section>
+
+        <section id="faq" class="ig-faq">
+            <div class="ig-head">
+                <div class="ig-rule"><span>FAQ</span></div>
+                <h2>Questions, answered.</h2>
+            </div>
+            <details><summary>What is Indie Science?</summary><p>A “fourth path” for scientists, alongside academia, industry and venture-backed startups: profitable science businesses that founders own. Indie Science is run by Fulcrum Science, and these grants are where that path starts. <a href="https://indiescience.org/">Read more at indiescience.org</a>.</p></details>
+            <details><summary>My project needs FDA or other regulatory approval. Can I apply?</summary><p>Yes! We ask that you show real progress toward approval, such as a pre-submission meeting. Those who believe that they are exempt should back up that claim. Drug development isn't a fit for this cycle.</p></details>
+            <details><summary>Can I apply to both grants?</summary><p>We don't recommend it. Each grant is built for a specific stage of the process, so pick the one that fits where your project is today.</p></details>
+            <details><summary>What's the application like?</summary><p>Each grant has its own short application. We want to hear your voice, so please write your answers yourself rather than using AI.</p></details>
+            <details><summary>What's the timeline?</summary><p>Applications open December 7 and are due January 3. Interviews run January 11 to 29, grants are announced in early February, and the cohort runs February through June.</p></details>
+            <details><summary>Why no university IP?</summary><p>We encourage you to talk to your tech transfer office regarding any institutional assistance. For this cycle, we are focusing support on those who may not have access to the same resources.</p></details>
+            <details><summary>Does Fulcrum take equity?</summary><p>No. Fulcrum takes no equity and makes no claim on your IP. You're also never required to form a company or take future investment. The work stays yours.</p></details>
+            <details><summary>Is the grant taxable?</summary><p>It depends on where you live and your personal situation. We'll collect the paperwork needed for reporting, and we recommend checking with a tax advisor.</p></details>
+            <details><summary>What reporting is required?</summary><p>We'll ask you to work with us to share your story in a blog post and a social highlight, send a short update after each tranche, and reflect on what you accomplished at the end. We'll help you along the way.</p></details>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">Fulcrum &copy; 2026</div>
+        <div class="footer-links">
+            <a href="mailto:hello@fulcrumscience.org">Contact</a>
+            <a href="https://www.linkedin.com/company/fulcrumscience" target="_blank">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        // Until applications open (December 7, 2026, midnight Eastern), the two
+        // Apply buttons show the opening date instead of linking to the forms.
+        // They switch on by themselves on the day; no redeploy needed.
+        if (Date.now() < Date.parse('2026-12-07T00:00:00-05:00')) {
+            document.querySelectorAll('[data-apply]').forEach(function (a) {
+                a.removeAttribute('href');
+                a.removeAttribute('target');
+                a.setAttribute('aria-disabled', 'true');
+                a.classList.add('soon');
+                a.textContent = 'Opens December 7';
+            });
+            document.querySelectorAll('.ig-btn[href="#grants"]').forEach(function (a) {
+                a.firstChild.textContent = 'Opens Dec 7 ';
+            });
+        }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
