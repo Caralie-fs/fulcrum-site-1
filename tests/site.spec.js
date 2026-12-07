@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { readdirSync, existsSync } from 'fs'
+import { readdirSync, readFileSync, existsSync } from 'fs'
 import { join, relative, sep } from 'path'
 
 const ROOT = join(__dirname, '..')
@@ -17,13 +17,30 @@ const findPages = (dir = ROOT) =>
     return [rel ? `${rel}/` : '']
   })
 
-const pages = findPages().sort()
+const allPages = findPages().sort()
+
+// A page that only forwards to another one (meta refresh), kept so old links still work
+const redirectTarget = (page) => {
+  const html = readFileSync(join(ROOT, page, 'index.html'), 'utf8')
+  const match = html.match(/http-equiv="refresh"\s+content="\d+;\s*url=([^"#?]+)/i)
+  return match ? match[1] : null
+}
+
+const pages = allPages.filter((page) => !redirectTarget(page))
+const redirects = allPages.filter((page) => redirectTarget(page))
 
 // Pages must be listed in rollupOptions.input in vite.config.js or they are silently left out of the build
 test('every page is included in the build', () => {
-  const missing = pages.filter((page) => !existsSync(join(ROOT, 'dist', page, 'index.html')))
+  const missing = allPages.filter((page) => !existsSync(join(ROOT, 'dist', page, 'index.html')))
   expect(missing, 'pages missing from dist/ (add them to vite.config.js)').toEqual([])
 })
+
+for (const page of redirects) {
+  test(`/${page} forwards to a page that exists`, async ({ request }) => {
+    const response = await request.get(redirectTarget(page))
+    expect(response.status()).toBe(200)
+  })
+}
 
 for (const page of pages) {
   const path = `/${page}`
