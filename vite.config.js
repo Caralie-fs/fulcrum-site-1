@@ -37,6 +37,8 @@ export default defineConfig({
         grants: resolve(__dirname, 'grants/index.html'),
         grantsFulcrum: resolve(__dirname, 'grants/fulcrum/index.html'),
         grantsIndie: resolve(__dirname, 'grants/indie/index.html'),
+        grantsIndieSurvey: resolve(__dirname, 'grants/indie/survey/index.html'),
+        grantsIndieSupplies: resolve(__dirname, 'grants/indie/supplies/index.html'),
         grantsTranslation: resolve(__dirname, 'grants/translation/index.html'),
         grantsTranslationGrantees: resolve(__dirname, 'grants/translation/grantees/index.html'),
         grantsTranslationStoriesAliceAmitrano: resolve(__dirname, 'grants/translation/stories/alice-amitrano/index.html'),
