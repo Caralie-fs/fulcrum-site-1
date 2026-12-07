@@ -43,6 +43,7 @@ export default defineConfig({
         grantsTranslationGrantees: resolve(__dirname, 'grants/translation/grantees/index.html'),
         grantsTranslationStoriesAliceAmitrano: resolve(__dirname, 'grants/translation/stories/alice-amitrano/index.html'),
         grantsTranslationStoriesDanielPenados: resolve(__dirname, 'grants/translation/stories/daniel-penados/index.html'),
+        grantsTranslationStoriesParkerKotlarz: resolve(__dirname, 'grants/translation/stories/parker-kotlarz/index.html'),
       },
     },
   },
