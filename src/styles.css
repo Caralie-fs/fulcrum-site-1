@@ -791,6 +791,7 @@ h2 {
 
 .story-figure {
   margin: 2.5rem 0;
+  clear: both;
 }
 
 .story-figure img {
@@ -849,6 +850,21 @@ h2 {
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+.story-refs {
+  clear: both;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.story-body .story-refs p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .story-affil a {
