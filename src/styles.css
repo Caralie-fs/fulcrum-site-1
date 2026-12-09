@@ -791,6 +791,7 @@ h2 {
 
 .story-figure {
   margin: 2.5rem 0;
+  clear: both;
 }
 
 .story-figure img {
@@ -800,11 +801,70 @@ h2 {
   border-radius: 2px;
 }
 
+/* A portrait image set to one side, with the text running around it */
+.story-figure-aside {
+  width: 36%;
+  margin: 0.4rem 0 1.5rem;
+  clear: both;
+}
+
+.story-figure-aside.right {
+  float: right;
+  margin-left: 2rem;
+}
+
+.story-figure-aside.left {
+  float: left;
+  margin-right: 2rem;
+}
+
+.story-figure-aside img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* Diagram drawn on a white background */
+.story-figure-aside img.light {
+  background: #fff;
+  object-fit: contain;
+}
+
+.story-body::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+@media (max-width: 600px) {
+  .story-figure-aside,
+  .story-figure-aside.right,
+  .story-figure-aside.left {
+    float: none;
+    width: 70%;
+    margin: 2rem auto;
+  }
+}
+
 .story-figure figcaption {
   margin-top: 0.75rem;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+.story-refs {
+  clear: both;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.story-body .story-refs p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .story-affil a {
