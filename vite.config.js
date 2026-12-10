@@ -45,7 +45,6 @@ export default defineConfig({
         grantsTranslationStoriesDanielPenados: resolve(__dirname, 'grants/translation/stories/daniel-penados/index.html'),
         grantsTranslationStoriesParkerKotlarz: resolve(__dirname, 'grants/translation/stories/parker-kotlarz/index.html'),
         grantsTranslationStoriesSorourSarihi: resolve(__dirname, 'grants/translation/stories/sorour-sarihi/index.html'),
-        grantsTranslationStoriesSachinHareshBhagchandani: resolve(__dirname, 'grants/translation/stories/sachin-haresh-bhagchandani/index.html'),
         grantsTranslationStoriesRaiannaFantin: resolve(__dirname, 'grants/translation/stories/raianna-fantin/index.html'),
         grantsTranslationStoriesQuinnMa: resolve(__dirname, 'grants/translation/stories/quinn-ma/index.html'),
         grantsTranslationStoriesMeghanBlairTurner: resolve(__dirname, 'grants/translation/stories/meghan-blair-turner/index.html'),
