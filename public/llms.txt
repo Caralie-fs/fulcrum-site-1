@@ -38,7 +38,6 @@ Litmus is a related effort focused on a future where wet lab science is coordina
 ## Team
 
 - Alex Morcos, Co-Founder
-- Suhas Daftuar, Co-Founder
 - Adam Jonas, Co-Founder
 - Arun Nijhawan, Litmus
 - Caralie Chrisco, Head of Operations
