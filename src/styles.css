@@ -852,6 +852,19 @@ h2 {
   color: var(--text-muted);
 }
 
+.story-body ul {
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.story-body li {
+  margin-bottom: 0.4rem;
+}
+
+.story-body > h2:first-child {
+  margin-top: 0;
+}
+
 .story-refs {
   clear: both;
   margin-top: 3rem;
