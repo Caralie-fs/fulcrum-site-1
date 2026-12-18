@@ -55,6 +55,7 @@ export default defineConfig({
         grantsTranslationStoriesPanagiotaApostolou: resolve(__dirname, 'grants/translation/stories/panagiota-apostolou/index.html'),
         grantsTranslationStoriesDeepPal: resolve(__dirname, 'grants/translation/stories/deep-pal/index.html'),
         grantsTranslationStoriesUpaharPoudel: resolve(__dirname, 'grants/translation/stories/upahar-poudel/index.html'),
+        grantsTranslationStoriesSachinHareshBhagchandani: resolve(__dirname, 'grants/translation/stories/sachin-haresh-bhagchandani/index.html'),
       },
     },
   },

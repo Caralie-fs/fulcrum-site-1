@@ -96,10 +96,14 @@
         .ig-notfit li::before { content: '\00d7'; color: var(--accent); margin-right: 10px; }
         .ig-notfit p { flex: 1 1 100%; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
 
-        .ig-faq details { border-top: 1px solid var(--border); padding: 22px 0; }
-        .ig-faq summary { cursor: pointer; font-size: 20px; line-height: 1.35; }
+        .ig-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
+        .ig-faq h3.mono { margin: 44px 0 16px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+        .ig-faq-grid > div > h3.mono:first-child { margin-top: 0; }
+        @media (max-width: 860px) { .ig-faq-grid { grid-template-columns: 1fr; } .ig-faq-grid > div + div > h3.mono:first-child { margin-top: 44px; } }
+        .ig-faq details { border-top: 1px solid var(--border); padding: 16px 0; }
+        .ig-faq summary { cursor: pointer; font-size: 18px; line-height: 1.35; }
         .ig-faq summary::marker { color: var(--accent); }
-        .ig-faq details p { margin-top: 14px; font-size: 17px; line-height: 1.6; color: var(--text-secondary); max-width: 980px; }
+        .ig-faq details p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--text-secondary); max-width: 980px; }
 
         .ig-hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 40px; }
         .ig-deadline { display: flex; align-items: baseline; gap: 14px; margin-top: 28px; white-space: nowrap; }
@@ -207,7 +211,7 @@
                 <div class="ig-card wide">
                     <h3>Who can apply</h3>
                     <dl class="ig-dl">
-                        <div><dt>Year</dt><dd>Undergrad juniors and seniors, grad students and postdocs</dd></div>
+                        <div><dt>Year</dt><dd>Undergrad juniors and seniors, grad students, postdocs and recent grads</dd></div>
                         <div><dt>Field</dt><dd>Any scientific field</dd></div>
                         <div><dt>Your role</dt><dd>You lead the work, even if you're not the sole inventor</dd></div>
                         <div><dt>Stage</dt><dd>No company, patent or finished product needed</dd></div>
@@ -251,15 +255,33 @@
                 <div class="ig-rule"><span>FAQ</span></div>
                 <h2>Questions, answered.</h2>
             </div>
-            <details><summary>What is Indie Science?</summary><p>A “fourth path” for scientists, alongside academia, industry and venture-backed startups: profitable science businesses that founders own. Indie Science is run by Fulcrum Science, and these grants are where that path starts. <a href="https://indiescience.org/">Read more at indiescience.org</a>.</p></details>
-            <details><summary>My project needs FDA or other regulatory approval. Can I apply?</summary><p>We ask that you show real progress towards approval, such as a clear predicate demonstration and/or consultation with a respected regulatory consulting group. Drug development isn’t a fit for this cycle.</p></details>
-            <details><summary>Can I apply to both grants?</summary><p>We don't recommend it. Each grant is built for a specific stage of the process, so pick the one that fits where your project is today.</p></details>
-            <details><summary>What's the application like?</summary><p>Each grant has its own short application. We want to hear your voice, so please write your answers yourself rather than using AI.</p></details>
-            <details><summary>What's the timeline?</summary><p>Applications open December 7 and are due January 3. Interviews run January 11 to 29, grants are announced in early February, and the cohort runs February through June.</p></details>
-            <details><summary>Why no university IP?</summary><p>We encourage you to talk to your tech transfer office regarding any institutional assistance. For this cycle, we are focusing support on those who may not have access to the same resources.</p></details>
-            <details><summary>Does Fulcrum take equity?</summary><p>No. Fulcrum takes no equity and makes no claim on your IP. You're also never required to form a company or take future investment. The work stays yours.</p></details>
-            <details><summary>Is the grant taxable?</summary><p>It depends on where you live and your personal situation. We'll collect the paperwork needed for reporting, and we recommend checking with a tax advisor.</p></details>
-            <details><summary>What reporting is required?</summary><p>We'll ask you to work with us to share your story in a blog post and a social highlight, send a short update after each tranche, and reflect on what you accomplished at the end. We'll help you along the way.</p></details>
+            <div class="ig-faq-grid">
+                <div>
+                    <h3 class="mono">Who can apply</h3>
+                    <details><summary>Who is eligible?</summary><p>Indie Science grants are for early-career scientists and builders in any field. Undergraduate juniors and seniors, graduate students, postdocs, and anyone up to three years out from their most recent degree can apply.</p></details>
+                    <details><summary>I’m not a student or postdoc. Can I still apply?</summary><p>Yes, if you’re up to three years out from graduating with your most recent degree (bachelor’s, master’s or PhD). That includes recent graduates, former postdocs, independent researchers and people working outside academia. Tell us in your application when you graduated and what you’re doing now.</p></details>
+                    <details><summary>I’m outside the United States. Am I eligible?</summary><p>Yes. We accept applications from anywhere in the world.</p></details>
+                    <details><summary>I already have a startup or company. Does that affect my eligibility?</summary><p>No. Having a company doesn’t make you ineligible. The grant goes to you as an individual to fund a specific project.</p></details>
+                    <details><summary>Can I apply as a team?</summary><p>Yes. One person must be the project lead. The lead receives the grant and is our main point of contact. Other team members, including sophomores, can join as collaborators or co-inventors.</p></details>
+                    <h3 class="mono">Funding</h3>
+                    <details><summary>Can I apply to both grants?</summary><p>We don't recommend it. Each grant is built for a specific stage of the process, so pick the one that fits where your project is today.</p></details>
+                    <details><summary>Can the grant be paid to my university or tech transfer office?</summary><p>No. Grants are paid directly to the individual recipient, not to an institution.</p></details>
+                    <details><summary>Is the grant taxable?</summary><p>It depends on where you live and your personal situation. We'll collect the paperwork needed for reporting, and we recommend checking with a tax advisor.</p></details>
+                    <details><summary>What reporting is required?</summary><p>We'll ask you to work with us to share your story in a blog post and a social highlight, send a short update after each tranche, and reflect on what you accomplished at the end. We'll help you along the way.</p></details>
+                </div>
+                <div>
+                    <h3 class="mono">About the program</h3>
+                    <details><summary>What is Indie Science?</summary><p>A “fourth path” for scientists, alongside academia, industry and venture-backed startups: profitable science businesses that founders own. Indie Science is run by Fulcrum Science, and these grants are where that path starts. <a href="https://indiescience.org/">Read more at indiescience.org</a>.</p></details>
+                    <details><summary>My project needs FDA or other regulatory approval. Can I apply?</summary><p>We ask that you show real progress towards approval, such as a clear predicate demonstration and/or consultation with a respected regulatory consulting group. Drug development isn’t a fit for this cycle.</p></details>
+                    <details><summary>Why no university IP?</summary><p>We encourage you to talk to your tech transfer office regarding any institutional assistance. For this cycle, we are focusing support on those who may not have access to the same resources.</p></details>
+                    <details><summary>Does Fulcrum take equity?</summary><p>No. Fulcrum takes no equity and makes no claim on your IP. You're also never required to form a company or take future investment. The work stays yours.</p></details>
+                    <h3 class="mono">Applying</h3>
+                    <details><summary>What's the application like?</summary><p>Each grant has its own short application. We want to hear your voice, so please write your answers yourself rather than using AI.</p></details>
+                    <details><summary>What's the timeline?</summary><p>Applications open December 7 and are due January 3. Interviews run January 11 to 29, grants are announced in early February, and the cohort runs February through June.</p></details>
+                    <details><summary>I’m not sure if my project is a fit. Should I ask first?</summary><p>We’d rather you apply. If you’re eligible under the guidelines above, submit an application, and we’ll consider it on its merits.</p></details>
+                    <details><summary>Who do I contact with other questions?</summary><p>Email <a href="mailto:grants@fulcrumscience.org">grants@fulcrumscience.org</a>.</p></details>
+                </div>
+            </div>
         </section>
     </main>
 
